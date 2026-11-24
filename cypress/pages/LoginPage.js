@@ -10,6 +10,9 @@ export default class LoginPage {
   get loginButton() {
     return cy.get('button[type="submit"]');
   }
+    get errorAlert() {
+    return cy.get(".oxd-alert-content-text");
+  }
 
   visit() {
     cy.visit("/");
