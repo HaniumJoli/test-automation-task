@@ -15,7 +15,7 @@ describe("Create user", () => {
     adminUsersPage.clickAdd();
   });
 
-  it("creates a new enabled ESS user from the admin module", () => {
+  it("creates a user and finds it by username", () => {
     const userData = buildUserData();
 
     addUserPage.heading.should("be.visible");
@@ -26,5 +26,18 @@ describe("Create user", () => {
     addUserPage.successToast.should("contain.text", "Success");
     cy.url().should("include", "/admin/viewSystemUsers");
     cy.get("@employeeName").should("not.be.empty");
+
+    adminUsersPage
+      .searchByUsername(userData.username)
+      .its("response.statusCode")
+      .should("eq", 200);
+    adminUsersPage.recordsFoundMessage.should(
+      "contain.text",
+      "(1) Record Found",
+    );
+    adminUsersPage
+      .getRowByUsername(userData.username)
+      .should("contain.text", userData.role)
+      .and("contain.text", userData.status);
   });
 });

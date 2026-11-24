@@ -1,13 +1,38 @@
 export default class AdminUsersPage {
-  get heading() {
-    return cy.contains("h5", "System Users");
-  }
+    get heading() {
+        return cy.contains("h5", "System Users");
+    }
 
-  get addButton() {
-    return cy.contains("button", "Add");
-  }
+    get addButton() {
+        return cy.contains("button", "Add");
+    }
 
-  clickAdd() {
-    this.addButton.click();
-  }
+    get usernameFilter() {
+        return cy.contains(".oxd-input-group", "Username").find("input");
+    }
+
+    get searchButton() {
+        return cy.contains("button", "Search");
+    }
+
+    get recordsFoundMessage() {
+        return cy.contains("Record Found");
+    }
+
+    clickAdd() {
+        this.addButton.click();
+    }
+
+    getRowByUsername(username) {
+        return cy.contains(".oxd-table-card", username);
+    }
+
+    searchByUsername(username) {
+        cy.intercept("GET", "**/api/v2/admin/users?*username=*").as(
+            "searchUsers",
+        );
+        this.usernameFilter.type(username);
+        this.searchButton.click();
+        return cy.wait("@searchUsers");
+    }
 }
