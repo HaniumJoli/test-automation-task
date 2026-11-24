@@ -1,12 +1,14 @@
+import LoginPage from "../../pages/LoginPage";
+
 describe("Login page", () => {
+  const loginPage = new LoginPage();
+
   it("displays the login form", () => {
-    cy.visit("/");
+    loginPage.visit();
 
     cy.url().should("include", "/auth/login");
-    cy.get('input[name="username"]').should("be.visible");
-    cy.get('input[name="password"]').should("be.visible");
-    cy.get('button[type="submit"]')
-      .should("be.visible")
-      .and("contain.text", "Login");
+    loginPage.usernameInput.should("be.visible");
+    loginPage.passwordInput.should("be.visible");
+    loginPage.loginButton.should("be.visible").and("contain.text", "Login");
   });
 });
