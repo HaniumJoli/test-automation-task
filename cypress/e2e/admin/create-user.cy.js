@@ -20,9 +20,11 @@ describe("Create user", () => {
 
     addUserPage.heading.should("be.visible");
     addUserPage.fillForm(userData);
+    addUserPage.selectedEmployeeName.as("employeeName");
     addUserPage.save().its("response.statusCode").should("eq", 200);
 
     addUserPage.successToast.should("contain.text", "Success");
     cy.url().should("include", "/admin/viewSystemUsers");
+    cy.get("@employeeName").should("not.be.empty");
   });
 });

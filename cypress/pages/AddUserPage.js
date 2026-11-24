@@ -22,6 +22,9 @@ export default class AddUserPage {
   get successToast() {
     return cy.get(".oxd-toast");
   }
+    get selectedEmployeeName() {
+    return this.employeeInput.invoke("val").should("not.be.empty");
+  }
 
   selectOption(fieldLabel, optionText) {
     cy.contains(".oxd-input-group", fieldLabel)
