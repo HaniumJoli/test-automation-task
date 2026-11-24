@@ -14,5 +14,8 @@
   "bugs": {
     "url": "https://github.com/HaniumJoli/test-automation-task/issues"
   },
-  "homepage": "https://github.com/HaniumJoli/test-automation-task#readme"
+  "homepage": "https://github.com/HaniumJoli/test-automation-task#readme",
+  "devDependencies": {
+    "cypress": "16.3.0"
+  }
 }
