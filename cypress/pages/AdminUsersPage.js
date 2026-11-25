@@ -19,6 +19,14 @@ export default class AdminUsersPage {
     return cy.contains("Record Found");
   }
 
+  get noRecordsMessage() {
+    return cy.contains("No Records Found");
+  }
+
+  get resultRows() {
+    return cy.get(".oxd-table-card");
+  }
+
   clickAdd() {
     this.addButton.click();
   }
