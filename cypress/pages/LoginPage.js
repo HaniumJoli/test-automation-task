@@ -1,38 +1,38 @@
 export default class LoginPage {
-    get usernameInput() {
-        return cy.get('input[name="username"]');
-    }
+  get usernameInput() {
+    return cy.get('input[name="username"]');
+  }
 
-    get passwordInput() {
-        return cy.get('input[name="password"]');
-    }
+  get passwordInput() {
+    return cy.get('input[name="password"]');
+  }
 
-    get loginButton() {
-        return cy.get('button[type="submit"]');
-    }
-    get errorAlert() {
-        return cy.get(".oxd-alert-content-text");
-    }
+  get loginButton() {
+    return cy.get('button[type="submit"]');
+  }
+  get errorAlert() {
+    return cy.get(".oxd-alert-content-text");
+  }
 
-    visit() {
-        cy.visit("/");
-    }
+  visit() {
+    cy.visit("/");
+  }
 
-    enterUsername(username) {
-        this.usernameInput.type(username);
-    }
+  enterUsername(username) {
+    this.usernameInput.type(username);
+  }
 
-    enterPassword(password) {
-        this.passwordInput.type(password, { log: false });
-    }
+  enterPassword(password) {
+    this.passwordInput.type(password, { log: false });
+  }
 
-    submit() {
-        this.loginButton.click();
-    }
+  submit() {
+    this.loginButton.click();
+  }
 
-    loginAs(username, password) {
-        this.enterUsername(username);
-        this.enterPassword(password);
-        this.submit();
-    }
+  loginAs(username, password) {
+    this.enterUsername(username);
+    this.enterPassword(password);
+    this.submit();
+  }
 }
