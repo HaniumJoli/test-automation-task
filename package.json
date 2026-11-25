@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "description": "Cypress UI tests for OrangeHRM user management",
-  "scripts": {},
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/HaniumJoli/test-automation-task.git"
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:chrome": "cypress run --browser chrome",
+    "cy:run:scenario": "cypress run --spec cypress/e2e/admin/user-management.cy.js"
   },
   "author": "",
   "license": "ISC",
