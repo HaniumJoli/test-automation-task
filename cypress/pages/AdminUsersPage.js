@@ -41,4 +41,7 @@ export default class AdminUsersPage {
     this.searchButton.click();
     return cy.wait("@searchUsers");
   }
+  openEditFor(username) {
+    this.getRowByUsername(username).find("i.bi-pencil-fill").click();
+  }
 }

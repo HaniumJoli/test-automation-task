@@ -2,11 +2,13 @@ import SideMenu from "../../pages/SideMenu";
 import AdminUsersPage from "../../pages/AdminUsersPage";
 import AddUserPage from "../../pages/AddUserPage";
 import { buildUserData } from "../../support/helpers/userDataBuilder";
+import EditUserPage from "../../pages/EditUserPage";
 
 describe("Create user", () => {
   const sideMenu = new SideMenu();
   const adminUsersPage = new AdminUsersPage();
   const addUserPage = new AddUserPage();
+  const editUserPage = new EditUserPage();
 
   beforeEach(() => {
     cy.loginAsAdmin();
@@ -15,7 +17,7 @@ describe("Create user", () => {
     adminUsersPage.clickAdd();
   });
 
-  it("creates a user and finds it by username", () => {
+  it("creates a user, finds it and verifies its saved details", () => {
     const userData = buildUserData();
 
     addUserPage.heading.should("be.visible");
@@ -39,5 +41,13 @@ describe("Create user", () => {
       .getRowByUsername(userData.username)
       .should("contain.text", userData.role)
       .and("contain.text", userData.status);
+
+    adminUsersPage.openEditFor(userData.username);
+
+    cy.url().should("include", "/admin/saveSystemUser/");
+    editUserPage.heading.should("be.visible");
+    cy.get("@employeeName").then((employeeName) => {
+      editUserPage.assertDetails({ ...userData, employeeName });
+    });
   });
 });
