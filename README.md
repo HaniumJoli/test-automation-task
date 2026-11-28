@@ -1,8 +1,7 @@
 # OrangeHRM User Management Tests
 
-Cypress end-to-end tests for the OrangeHRM public demo
-(https://opensource-demo.orangehrmlive.com/), written for the MISL SQA test
-automation assessment (Option 2).
+Cypress end-to-end tests for the [OrangeHRM public demo](https://opensource-demo.orangehrmlive.com/), written for the MISL SQA test
+automation assessment (Option 2). A video demonstration of the tests is available [here](https://drive.google.com/file/d/1akaSUnpaDAbisxXkcryPzvXqh8tTHk5H/view?usp=drive_link).
 
 ## What is covered
 
